@@ -1097,6 +1097,7 @@ document.querySelectorAll('.wall button').forEach(button => {
     if (!img.dataset.full) return;
     const preview = img.src;
     const full = new Image();
+    full.fetchPriority = 'low';
     full.onload = () => {
       img.src = full.src;
       if (dialog.open && enlarged.src === preview) enlarged.src = full.src;
@@ -1105,6 +1106,7 @@ document.querySelectorAll('.wall button').forEach(button => {
     full.src = img.dataset.full;
     delete img.dataset.full;
   }
+  loadCertificate();
   button.onmouseenter = button.onfocus = loadCertificate;
   button.addEventListener('click', loadCertificate);
 });
